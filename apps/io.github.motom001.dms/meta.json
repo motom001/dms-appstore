@@ -11,7 +11,7 @@
     "amd64",
     "arm64"
   ],
-  "update_at": "2026-11-24",
+  "update_at": "2026-12-02",
   "website": "https://ablago.app",
   "repo": "https://github.com/motom001/dms",
   "support": "https://github.com/motom001/dms/issues",
@@ -22,16 +22,16 @@
     "/apps/io.github.motom001.dms/assets/screenshot-3.webp"
   ],
   "title": "Ablago",
-  "release_note": "What is new: https://github.com/motom001/dms/releases/tag/v0.313.1",
+  "release_note": "What is new: https://github.com/motom001/dms/releases/tag/v0.349.0",
   "base_url": "https://cdn.jsdelivr.net/gh/motom001/dms-appstore@gh-pages",
   "id": "io.github.motom001.dms",
-  "version": "0.313.1",
+  "version": "0.349.0",
   "categories": [
     "productivity"
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 144627400,
-    "arm64": 149658899
+    "amd64": 132420321,
+    "arm64": 137477751
   }
 }

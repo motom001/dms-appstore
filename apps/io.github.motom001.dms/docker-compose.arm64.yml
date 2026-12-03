@@ -4,7 +4,7 @@ services:
   # dms-komplett (motom001/dms-appstore#5): Ablago und PostgreSQL in einem Container. PostgreSQL lauscht
   # nur im Container, ohne Passwort – es gibt kein festes Datenbank-Passwort und keinen Datenbank-Port.
   dms:
-    image: ghcr.io/motom001/dms-komplett:0.313.1@sha256:bef72c46669f986efb4b22e7df7010c5bffeab0a8d7926c93df27abcf32dc15d
+    image: ghcr.io/motom001/dms-komplett:0.349.0@sha256:0788bc754dd99df97874fe5b21367999531a383566f29508b265fd8785d5dcf0
     restart: unless-stopped
     environment:
       # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers.
@@ -37,4 +37,4 @@ x-casaos:
   title:
     en_US: Ablago
     de_DE: Ablago
-  version: "0.313.1"
+  version: "0.349.0"
