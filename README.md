@@ -48,4 +48,4 @@ Fehler und Wünsche bitte im [Ablago-Repository](https://github.com/motom001/dms
 
 ## Lizenz
 
-[Apache-2.0](LICENSE), siehe auch [NOTICE](NOTICE). Store-Betreiber dürfen die Einträge frei übernehmen und anpassen. Wer sie weitergibt, legt die Lizenz und die Hinweise aus NOTICE bei und kennzeichnet geänderte Dateien; den Quellcode einer veränderten Fassung offenzulegen ist nicht Pflicht. Für Ablago selbst gilt die Lizenz im [Ablago-Repository](https://github.com/motom001/dms/blob/main/LICENSE).
+[Apache-2.0](LICENSE), siehe auch [NOTICE](NOTICE). Store-Betreiber dürfen die Einträge frei übernehmen und anpassen. Wer sie weitergibt, legt die Lizenz und die Hinweise aus NOTICE bei und kennzeichnet geänderte Dateien; den Quellcode einer veränderten Fassung offenzulegen ist nicht Pflicht. Für Ablago selbst gilt die Lizenz im [Ablago-Repository](https://github.com/motom001/dms/blob/main/LICENSE). Wer zum ersten Mal einen Pull Request einreicht, stimmt einmalig dem [Contributor License Agreement (CLA)](https://github.com/motom001/dms-grundlagen/blob/main/mitmachen/cla.md) zu; ein Bot fragt im Pull Request danach.

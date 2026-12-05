@@ -50,4 +50,4 @@ Please report bugs and requests in the [Ablago repository](https://github.com/mo
 
 ## License
 
-[Apache-2.0](LICENSE), see also [NOTICE](NOTICE). Store operators may freely take over and adapt the entries. Whoever redistributes them includes the license and the notices from NOTICE and marks modified files; publishing the source of a modified version is not required. Ablago itself is covered by the license in the [Ablago repository](https://github.com/motom001/dms/blob/main/LICENSE).
+[Apache-2.0](LICENSE), see also [NOTICE](NOTICE). Store operators may freely take over and adapt the entries. Whoever redistributes them includes the license and the notices from NOTICE and marks modified files; publishing the source of a modified version is not required. Ablago itself is covered by the license in the [Ablago repository](https://github.com/motom001/dms/blob/main/LICENSE). Anyone opening their first pull request agrees once to our [Contributor License Agreement (CLA)](https://github.com/motom001/dms-grundlagen/blob/main/mitmachen/cla.md); a bot asks for it in the pull request.
