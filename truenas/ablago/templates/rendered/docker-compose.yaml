@@ -67,7 +67,7 @@ services:
       - --spider
       - http://127.0.0.1:8080/api/gesundheit
       timeout: 5s
-    image: ghcr.io/motom001/dms:0.349.0@sha256:551a2f280555b3cc1e49f2a1478c0a65f102169bb2143f6a6f87b83a6b843dc8
+    image: ghcr.io/motom001/dms:0.351.0@sha256:4b6287f53ddbe1f8cf4734b9a772b289cf0f113934beb7595ed668af77c5e828
     networks:
       ix-internal-app-name-ablago-net: {}
     platform: linux/amd64
