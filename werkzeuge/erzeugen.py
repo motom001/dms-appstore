@@ -18,7 +18,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 CDN = 'https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS'
 SCREENSHOTS = ['screenshot-1.png', 'screenshot-2.png', 'screenshot-3.png']
-MINDESTENS = (0, 42, 0)  # ab hier: DMS_EINRICHTUNGSCODE=aus und dms-komplett (ZimaOS/CasaOS)
+MINDESTENS = (0, 42, 0)  # ab hier: ABLAGO_EINRICHTUNGSCODE=aus und dms-komplett (ZimaOS/CasaOS)
 
 
 def main():
