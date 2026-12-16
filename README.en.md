@@ -42,6 +42,8 @@ Guides without an app store (Synology, QNAP, UGREEN, TrueNAS, Unraid, Docker) ar
 | `werkzeuge/erzeugen.py` | fills in version, images (with digest) and pictures |
 | `umbrel-app-store.yml`, `motom001-dms/` | Umbrel (generated) |
 | `Apps/DMS/`, `store-config.json`, `supported-languages.json` | ZimaOS/CasaOS (Compose generated) |
+| `unraid/`, `ca_profile.xml` | Unraid Community Applications (template and repository profile) |
+| `einreichen/` | ready texts for submitting to the official stores ([EINREICHEN.md](EINREICHEN.md), German) |
 | branch `gh-pages` | built ZimaOS store (v2) |
 
 The workflow **Store aktualisieren** (update store) runs daily and after changes to the templates. It fetches the Ablago version the image tag `:stabil` points to (until it exists: the latest release), resolves the images for amd64 and arm64 to their digest and generates the entries. Then it **installs them as a test**: Umbrel and ZimaOS/CasaOS are started, Ablago is set up via the API, restarted and the sign-in is checked; TrueNAS runs through the catalogue's check tool. Only then does it commit and build the ZimaOS store. It can also be started by hand for a specific version.

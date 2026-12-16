@@ -19,8 +19,14 @@ services:
     environment:
       # Die Verbindung steht fest; der Einrichtungsassistent beginnt beim Mandanten (#176).
       ABLAGO_DATABASE_URL: postgres://dms:${APP_MOTOM001_DMS_DB_PASSWORD}@motom001-dms_db_1:5432/dms
-      # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers.
+      # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers. Ohne Code richtet Ablago nur aus dem Heimnetz
+      # ein (motom001/dms#1359).
       ABLAGO_EINRICHTUNGSCODE: "aus"
+      # umbrelOS 2.0 leitet jede Anfrage über umbreld weiter: Gegenstelle ist das Gateway des App-Netzes (GATEWAY_IP
+      # 10.21.0.1), die echte Adresse steht in X-Forwarded-For. Ohne diese Angabe gilt jede Anfrage als „nicht
+      # Heimnetz“, und der Assistent bricht ab oder verlangt den Code aus dem Protokoll – das erlaubt der App-Store-
+      # Standard von Umbrel nicht. Nur diese eine Adresse, kein ganzes Netz.
+      ABLAGO_TRUST_PROXY: "10.21.0.1"
     volumes:
       - ${APP_DATA_DIR}/data/files:/data/files
       - ${APP_DATA_DIR}/data/geheim:/data/geheim
