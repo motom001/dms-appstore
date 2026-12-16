@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Profil des Repositorys für Unraid Community Applications (motom001/dms#183). Pflicht ist <Profile>. -->
+<Maintainer>
+  <Profile>Ablago – document filing for home and small businesses. Contracts, insurance, tax and every other paper in folders, with full-text search (OCR), tasks, reminders and encrypted backups. User interface in German and English. One template with a built-in database. Ablago – Dokumentenablage für zu Hause und kleine Betriebe.</Profile>
+  <WebPage>https://ablago.app</WebPage>
+  <Icon>https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS/icon.png</Icon>
+</Maintainer>
