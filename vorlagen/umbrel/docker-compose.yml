@@ -27,6 +27,8 @@ services:
       # Heimnetz“, und der Assistent bricht ab oder verlangt den Code aus dem Protokoll – das erlaubt der App-Store-
       # Standard von Umbrel nicht. Nur diese eine Adresse, kein ganzes Netz.
       ABLAGO_TRUST_PROXY: "10.21.0.1"
+      # Übergang: Ablago bis 0.352 liest nur TRUST_PROXY (ohne Präfix). Entfällt, wenn :stabil den neuen Namen kennt.
+      TRUST_PROXY: "10.21.0.1"
     volumes:
       - ${APP_DATA_DIR}/data/files:/data/files
       - ${APP_DATA_DIR}/data/geheim:/data/geheim
