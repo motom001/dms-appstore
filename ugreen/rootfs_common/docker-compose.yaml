@@ -22,8 +22,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      DMS_DB_PASSWORT: ${DB_PASSWORT}
-      DMS_EINRICHTUNGSCODE: "aus"
+      ABLAGO_DB_PASSWORT: ${DB_PASSWORT}
+      ABLAGO_EINRICHTUNGSCODE: "aus"
       TZ: ${TZ}
     volumes:
       - ./data/files:/data/files

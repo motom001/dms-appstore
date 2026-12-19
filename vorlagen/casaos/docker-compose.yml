@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     environment:
       # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers.
-      DMS_EINRICHTUNGSCODE: "aus"
+      ABLAGO_EINRICHTUNGSCODE: "aus"
     ports:
       - target: 3000
         published: "8478"

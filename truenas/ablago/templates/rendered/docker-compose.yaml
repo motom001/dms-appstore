@@ -38,10 +38,10 @@ services:
           cpus: '2.0'
           memory: 2048M
     environment:
-      DATABASE_URL: postgres://dms:password@postgres:5432/dms?sslmode=disable
-      DMS_DATENWURZEL: /data
-      DMS_DATEN_WURZEL: /data
-      DMS_EINRICHTUNGSCODE: aus
+      ABLAGO_DATABASE_URL: postgres://dms:password@postgres:5432/dms?sslmode=disable
+      ABLAGO_DATENWURZEL: /data
+      ABLAGO_DATEN_WURZEL: /data
+      ABLAGO_EINRICHTUNGSCODE: aus
       GID: '568'
       GROUP_ID: '568'
       NVIDIA_VISIBLE_DEVICES: void

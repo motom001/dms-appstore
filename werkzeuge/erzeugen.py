@@ -18,7 +18,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 CDN = 'https://cdn.jsdelivr.net/gh/motom001/dms-appstore@main/Apps/DMS'
 SCREENSHOTS = ['screenshot-1.png', 'screenshot-2.png', 'screenshot-3.png']
-MINDESTENS = (0, 42, 0)  # ab hier: DMS_EINRICHTUNGSCODE=aus und dms-komplett (ZimaOS/CasaOS)
+MINDESTENS = (0, 353, 0)  # ab hier liest Ablago nur noch Variablen mit ABLAGO_ (ABLAGO_DATABASE_URL, ABLAGO_EINRICHTUNGSCODE …)
 
 
 def main():
