@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/motom001/dms:0.352.0@sha256:30bfd41283841647ed5d2184193e17ceefff5f4dde9d7d7a698130e94b836520
+    image: ghcr.io/motom001/dms:0.353.0@sha256:bf0476dd03b1097f16eabe4529fe6e6efbbdf952c781d35d3bb2280cb3fb2f8c
     restart: on-failure
     init: true
     depends_on:
@@ -33,7 +33,7 @@ services:
       - ${APP_DATA_DIR}/data/sicherung:/data/sicherung
 
   db:
-    image: postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: on-failure
     environment:
       POSTGRES_DB: dms
