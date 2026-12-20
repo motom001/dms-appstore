@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/motom001/dms:0.353.0@sha256:bf0476dd03b1097f16eabe4529fe6e6efbbdf952c781d35d3bb2280cb3fb2f8c
+    image: ghcr.io/motom001/dms:0.354.0@sha256:5570495370a26f191784c78e5233a9f6e39a70c3a3e106c08ae6cf03f007880f
     restart: on-failure
     init: true
     depends_on:
