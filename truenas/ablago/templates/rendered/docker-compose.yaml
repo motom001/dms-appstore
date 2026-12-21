@@ -12,7 +12,7 @@ configs:
       "check", "uid": 568, "gid": 568, "chmod": null}]'
 networks:
   ix-internal-app-name-ablago-net:
-    enable_ipv6: false
+    enable_ipv6: true
     external: false
     labels:
       tn.network.internal: 'true'
