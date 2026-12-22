@@ -9,6 +9,8 @@ services:
     environment:
       # Ohne Einrichtungscode: Er stünde nur im Protokoll des Containers.
       ABLAGO_EINRICHTUNGSCODE: "aus"
+      # Nur für Fehlermeldungen: steht in der Werkbank unter „Version und Updates“ (motom001/dms#2374).
+      ABLAGO_INSTALLIERT_UEBER: "ZimaOS/CasaOS"
     ports:
       - target: 3000
         published: "8478"
