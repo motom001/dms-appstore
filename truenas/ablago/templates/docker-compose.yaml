@@ -26,6 +26,7 @@
 {% do c.environment.add_env("ABLAGO_DATENWURZEL", values.consts.data_path) %}
 {% do c.environment.add_env("ABLAGO_DATEN_WURZEL", values.consts.data_path) %}
 {% do c.environment.add_env("ABLAGO_EINRICHTUNGSCODE", "aus") %}
+{% do c.environment.add_env("ABLAGO_INSTALLIERT_UEBER", "TrueNAS (App-Katalog)") %}
 {% do c.environment.add_user_envs(values.ablago.additional_envs) %}
 
 {% do c.add_port(values.network.web_port) %}

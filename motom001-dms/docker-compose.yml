@@ -27,6 +27,8 @@ services:
       # Heimnetz“, und der Assistent bricht ab oder verlangt den Code aus dem Protokoll – das erlaubt der App-Store-
       # Standard von Umbrel nicht. Nur diese eine Adresse, kein ganzes Netz.
       ABLAGO_TRUST_PROXY: "10.21.0.1"
+      # Nur für Fehlermeldungen: steht in der Werkbank unter „Version und Updates“ (motom001/dms#2374).
+      ABLAGO_INSTALLIERT_UEBER: "Umbrel"
     volumes:
       - ${APP_DATA_DIR}/data/files:/data/files
       - ${APP_DATA_DIR}/data/geheim:/data/geheim

@@ -42,6 +42,7 @@ services:
       ABLAGO_DATENWURZEL: /data
       ABLAGO_DATEN_WURZEL: /data
       ABLAGO_EINRICHTUNGSCODE: aus
+      ABLAGO_INSTALLIERT_UEBER: TrueNAS (App-Katalog)
       GID: '568'
       GROUP_ID: '568'
       NVIDIA_VISIBLE_DEVICES: void
