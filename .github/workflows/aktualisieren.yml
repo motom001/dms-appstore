@@ -131,7 +131,7 @@ jobs:
         env:
           PROBE_IMAGE: ${{ steps.bilder.outputs.komplett }}
         run: |
-          python3 -c "import xml.etree.ElementTree as E; [E.parse(f) for f in ('unraid/ablago.xml', 'unraid/dms.xml', 'unraid/dms-datenbank.xml')]"
+          python3 -c "import xml.etree.ElementTree as E; [E.parse(f) for f in ('unraid/ablago.xml',)]"
           werkzeuge/probe.sh unraid ${{ steps.v.outputs.probe }}
 
       # TrueNAS (motom001/dms#182): mit dem Prüfwerkzeug des Katalogs rendern, starten, auf „healthy“ warten.

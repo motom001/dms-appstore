@@ -47,7 +47,7 @@ Ordner `truenas/ablago/` (erzeugt, bei jedem Release mit dem Prüfwerkzeug des K
 
 ## Unraid – [#183](https://github.com/motom001/dms/issues/183)
 
-Vorlage `unraid/ablago.xml` (**Ablago**, Image `ghcr.io/motom001/dms-komplett:stabil`, Datenbank eingebaut). `dms.xml` und `dms-datenbank.xml` sind als veraltet markiert (`<Deprecated>`) und erscheinen nicht für neue Installationen. Das Profil des Repositorys steht in `ca_profile.xml`, die Lizenz in `LICENSE` – beides verlangt die Einreichung.
+Vorlage `unraid/ablago.xml` (**Ablago**, Image `ghcr.io/motom001/dms-komplett:stabil`, Datenbank eingebaut). Seit 17.12.2026 in Community Applications. Die beiden alten Vorlagen `dms.xml` und `dms-datenbank.xml` (zwei Container, bis 24.11.2026) sind seit 22.12.2026 entfernt; wer sie installiert hat, behält seinen Container, der Umzug steht im Handbuch (Installation → Unraid). Das Profil des Repositorys steht in `ca_profile.xml`, die Lizenz in `LICENSE` – beides verlangt die Einreichung.
 
 1. Auf einem Unraid-Server testen: Vorlage über die URL aus `TemplateURL` hinzufügen, einrichten, neu starten, Update.
 2. Auf [ca.unraid.net/submit](https://ca.unraid.net/submit) mit GitHub anmelden, *New submission*, Adresse `https://github.com/motom001/dms-appstore` eintragen.

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Ablago für Unraid (motom001/dms-appstore#29): dms-komplett – Ablago und PostgreSQL in einem Container. Die Datenbank
-     lauscht nur im Container, ohne Passwort und ohne Port nach außen. Ersetzt die beiden Vorlagen dms.xml und dms-datenbank.xml. -->
+     lauscht nur im Container, ohne Passwort und ohne Port nach außen. Ersetzt die beiden früheren Vorlagen dms.xml und dms-datenbank.xml (entfernt am 22.12.2026). -->
 <Container version="2">
   <Name>Ablago</Name>
   <Repository>ghcr.io/motom001/dms-komplett:stabil</Repository>
