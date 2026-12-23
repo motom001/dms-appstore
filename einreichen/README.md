@@ -8,4 +8,4 @@ Fertige Texte zum Hineinkopieren, auf Englisch wie die Stores. Die Schritte dazu
 | [`umbrel-pr.md`](umbrel-pr.md) | Pull Request an getumbrel/umbrel-apps |
 | [`zimaos-pr.md`](zimaos-pr.md) | Pull Request an IceWhaleTech/CasaOS-AppStore |
 
-Versionsnummern in den Texten an den Stand von `:stabil` anpassen (steht in `offiziell/umbrel/dms/umbrel-app.yml` unter `version`).
+Vor dem Einreichen `<version>` durch den Stand von `:stabil` ersetzen (steht in `offiziell/umbrel/dms/umbrel-app.yml` unter `version`).

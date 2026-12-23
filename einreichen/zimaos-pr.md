@@ -8,7 +8,7 @@ Repository: https://github.com/IceWhaleTech/CasaOS-AppStore
 
 ---
 
-**New app:** Ablago 0.352.0, folder `Apps/Ablago/`, id `io.github.motom001.dms`.
+**New app:** Ablago <version>, folder `Apps/Ablago/`, id `io.github.motom001.dms`.
 
 Ablago is self-hosted document filing for home and small businesses: folders with their own fields, full-text search with built-in OCR, tasks and reminders, several users with roles, and encrypted backups. UI in German and English (title, tagline, description and tips in `en_US` and `de_DE`). Licence Apache-2.0, upstream https://github.com/motom001/dms. I am its developer.
 

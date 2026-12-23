@@ -12,7 +12,7 @@ App store entries for [Ablago](https://ablago.app) – document filing for home 
 | **ZimaOS** | App Store → manage sources (*Quellen verwalten* in the German interface) → `https://cdn.jsdelivr.net/gh/motom001/dms-appstore@gh-pages` |
 | **CasaOS** | App Store → more apps (*Weitere Apps* in the German interface) → `https://github.com/motom001/dms-appstore/archive/refs/heads/main.zip` |
 
-After that, **Ablago** appears in the app store – the Ablago store is an additional source next to the system's built-in store. Once it is installed, open the app. A wizard asks for the name of your household and creates the first administrator. The database is already connected.
+After that, **Ablago** appears in the app store – the Ablago store is an additional source next to the system's built-in store. Once it is installed, open the app. A setup assistant guides you through the first steps and creates the first administrator. The database is already connected.
 
 > **Set it up right after installing.** Until the administrator has been created, anyone in your home network could do it.
 
