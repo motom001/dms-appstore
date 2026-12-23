@@ -8,7 +8,7 @@ rootfs_common/docker-compose.yaml   ein Container, dms-komplett
 rootfs_common/icon.png              256 × 256
 ```
 
-`{{VERSION}}` ersetzt [`werkzeuge/ugreen-paket.sh`](../werkzeuge/ugreen-paket.sh). Es legt auch die Images je Architektur als tar bei und packt mit `ugcli` von UGREEN. Der Workflow **UGREEN-Pakete** baut die `.upk` für amd64 und arm64, installiert die Compose-Datei probehalber und hängt die Pakete an ein Vorab-Release `ugreen-v<Version>-<Build>`.
+`{{VERSION}}` und `{{APPVERSION}}` ersetzt [`werkzeuge/ugreen-paket.sh`](../werkzeuge/ugreen-paket.sh). Es legt auch die Images je Architektur als tar bei und packt mit `ugcli` von UGREEN. Der Workflow **UGREEN-Pakete** baut die `.upk` für amd64 und arm64, installiert die Compose-Datei probehalber und hängt die Pakete an ein Vorab-Release `ugreen-v<Version>-<Build>`.
 
 ## Entscheidungen
 
@@ -16,6 +16,7 @@ rootfs_common/icon.png              256 × 256
 - **Der Ordner kommt vom Benutzer** (`DATEN`). Der Installationsordner einer App gehört UGOS und wird beim Deinstallieren entfernt.
 - **Kein `ABLAGO_EINRICHTUNGSCODE: "aus"`,** wie bei Umbrel (motom001/dms#2032): Im Heimnetz fragt Ablago ohnehin nicht nach dem Code.
 - **Port 8478** wie bei Umbrel und ZimaOS. Wählbare Ports gibt es bei UGREEN für Docker-Apps nicht.
+- **Umgerechnete Versionsnummer:** UGREEN erlaubt in der Mitte höchstens 99. Aus 0.355.1 mit Build 1 wird 0.3.55.0101. Die Version von Ablago steht in der Beschreibung.
 - **App-ID `com.personal.motom001.ablago`:** die Form, die UGREEN Privatpersonen vorschreibt. Nach der Aufnahme lässt sie sich nicht mehr ändern. Wer sich als Firma anmeldet, nimmt stattdessen die umgedrehte Domain und ändert das **vor** der ersten Einreichung.
 
 ## Prüfliste auf dem NAS

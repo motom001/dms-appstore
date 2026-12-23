@@ -1,10 +1,11 @@
 # UGREEN App Center (UGOS Pro), motom001/dms#181.
 # Aufbau: https://developer.ugnas.com/de/doc/tools/project-yaml (spec_version 2.1).
-# Gepackt wird mit werkzeuge/ugreen-paket.sh, das {{VERSION}} ersetzt.
+# Gepackt wird mit werkzeuge/ugreen-paket.sh, das {{VERSION}} und {{APPVERSION}} ersetzt.
 spec_version: "2.1"
 # Nach der Aufnahme nicht mehr änderbar. UGREEN schreibt für Privatpersonen com.personal.<Kennung>.<App> vor.
 app_id: com.personal.motom001.ablago
-version: "{{VERSION}}"
+# UGREEN erlaubt in der Mitte höchstens 99, darum umgerechnet (0.355.1 → 0.3.55.0101, siehe ugreen-paket.sh).
+version: "{{APPVERSION}}"
 support_arch: [amd64, arm64]
 product_series: [nasync]
 tag_types: [utility]
@@ -32,13 +33,13 @@ parameters:
 i18n:
   en-US:
     name: Ablago
-    description: Ablago – document filing for home and small businesses. Contracts, insurance, tax and all paperwork in folders, with full-text search, tasks, reminders and encrypted backups. User interface in German and English.
+    description: Ablago – document filing for home and small businesses. Contracts, insurance, tax and all paperwork in folders, with full-text search, tasks, reminders and encrypted backups. User interface in German and English. Contains Ablago {{VERSION}}.
     author: motom001
     official: https://ablago.app/en/
     help: https://help.ablago.app/installieren/aktuell/ugreen/
   de-DE:
     name: Ablago
-    description: Ablago – Dokumentenablage für zu Hause und kleine Betriebe. Verträge, Versicherungen, Steuer und alle Unterlagen in Mappen, mit Volltextsuche, Aufgaben, Erinnerungen und verschlüsselten Sicherungen.
+    description: Ablago – Dokumentenablage für zu Hause und kleine Betriebe. Verträge, Versicherungen, Steuer und alle Unterlagen in Mappen, mit Volltextsuche, Aufgaben, Erinnerungen und verschlüsselten Sicherungen. Enthält Ablago {{VERSION}}.
     author: motom001
     official: https://ablago.app
     help: https://help.ablago.app/installieren/aktuell/ugreen/

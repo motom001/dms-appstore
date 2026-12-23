@@ -4,13 +4,20 @@
 #   werkzeuge/ugreen-paket.sh <version> [build-nummer] [zielordner]
 #
 # Die Build-Nummer muss bei jedem weiteren Paket derselben Version steigen, sonst nimmt UGREEN es nicht an.
+#
+# UGREEN erlaubt im mittleren Teil der Version höchstens 99. Aus Ablago 0.355.1, Build 1 wird darum 0.3.55.0101:
+# Die Nebenversion verteilt sich auf zwei Stellen, der Patch steht in den Hundertern der Build-Nummer.
+# So steigt die Nummer mit jeder Version von Ablago weiter, auch über 1.0 hinaus.
 set -euo pipefail
 V="${1:?Version, z. B. 0.355.1}"
 BUILD="${2:-1}"
 cd "$(dirname "$0")/.."
 ZIEL="${3:-ugreen-pakete}"
-[[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version $V ist keine Release-Nummer"; exit 2; }
-[[ "$BUILD" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "Build-Nummer $BUILD: erwartet 1 bis 9999"; exit 2; }
+[[ "$V" =~ ^(0|[1-9][0-9]?)\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]?)$ ]] || { echo "Version $V ist keine Release-Nummer"; exit 2; }
+APPV="${BASH_REMATCH[1]}.$((BASH_REMATCH[2] / 100)).$((BASH_REMATCH[2] % 100))"
+PATCH="${BASH_REMATCH[3]}"
+[[ "$BUILD" =~ ^[1-9][0-9]?$ ]] || { echo "Build-Nummer $BUILD: erwartet 1 bis 99"; exit 2; }
+APPBUILD=$((PATCH * 100 + BUILD))
 
 # Werkzeug von UGREEN, https://developer.ugnas.com/de/doc/tools/ugcli – mit fester Prüfsumme.
 UGCLI=1.1.0.31
@@ -26,7 +33,7 @@ chmod 0755 "$arbeit/ugcli"
 
 app="$arbeit/app"
 mkdir -p "$app/rootfs_common"
-sed "s/{{VERSION}}/$V/g" ugreen/project.yaml > "$app/project.yaml"
+sed "s/{{APPVERSION}}/$APPV/g; s/{{VERSION}}/$V/g" ugreen/project.yaml > "$app/project.yaml"
 sed "s/{{VERSION}}/$V/g" ugreen/rootfs_common/docker-compose.yaml > "$app/rootfs_common/docker-compose.yaml"
 cp ugreen/rootfs_common/icon.png "$app/rootfs_common/icon.png"
 
@@ -49,7 +56,7 @@ find "$app" -type f -exec chmod 0644 {} +
 # Ohne Netz und nur mit dem Paketordner: ugcli ist ein fertiges Programm von UGREEN.
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$app:/w" -v "$arbeit/ugcli:/usr/local/bin/ugcli:ro" -w /w "$DEBIAN" \
-  sh -c "ugcli check && ugcli pack --build $BUILD --arch all"
+  sh -c "ugcli check && ugcli pack --build $APPBUILD --arch all"
 
 mkdir -p "$ZIEL"
 cp "$app"/build_dir/pkgs/upk/*.upk "$ZIEL/"
