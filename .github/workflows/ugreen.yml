@@ -1,0 +1,105 @@
+# Pakete (.upk) für das UGREEN App Center (motom001/dms#181).
+#
+# Im Pull Request: bauen, probehalber installieren, Pakete als Artefakt anhängen.
+# Täglich nach „Store aktualisieren“, von Hand und nach Änderungen auf main: dasselbe, danach ein
+# Vorab-Release mit den Paketen. Gibt es das Release schon, passiert nichts.
+# Einreichen bei UGREEN macht der Maintainer (EINREICHEN.md).
+name: UGREEN-Pakete
+
+on:
+  schedule:
+    - cron: '53 6 * * *'
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 'Build-Nummer (höher als beim letzten Paket derselben Version)'
+        default: '1'
+  push:
+    branches: [main]
+    paths: ['ugreen/**', 'werkzeuge/ugreen-paket.sh', '.github/workflows/ugreen.yml']
+  pull_request:
+    paths: ['ugreen/**', 'werkzeuge/ugreen-paket.sh', 'werkzeuge/probe.sh', '.github/workflows/ugreen.yml']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  bauen:
+    name: Bauen und prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      version: ${{ steps.v.outputs.version }}
+      weiter: ${{ steps.v.outputs.weiter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Dieselbe Version wie in den anderen Stores; „Store aktualisieren“ schreibt sie in diese Datei.
+      - name: Version bestimmen
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.build || '1' }}
+          EREIGNIS: ${{ github.event_name }}
+        run: |
+          v=$(python3 -c "import yaml; print(yaml.safe_load(open('Apps/DMS/docker-compose.yml'))['x-casaos']['version'])")
+          tag="ugreen-v$v-$BUILD"
+          weiter=true
+          if [ "$EREIGNIS" != pull_request ] && gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" >/dev/null 2>&1; then
+            echo "::notice::$tag gibt es schon."
+            weiter=false
+          fi
+          { echo "version=$v"; echo "tag=$tag"; echo "build=$BUILD"; echo "weiter=$weiter"; } >> "$GITHUB_OUTPUT"
+
+      - name: Pakete bauen
+        if: steps.v.outputs.weiter == 'true'
+        env:
+          V: ${{ steps.v.outputs.version }}
+          BUILD: ${{ steps.v.outputs.build }}
+        run: werkzeuge/ugreen-paket.sh "$V" "$BUILD" ugreen-pakete
+
+      - name: Probe-Installation
+        if: steps.v.outputs.weiter == 'true'
+        env:
+          PROBE_VERSION: ${{ steps.v.outputs.version }}
+        run: werkzeuge/probe.sh ugreen
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.v.outputs.weiter == 'true'
+        with:
+          name: ugreen-pakete
+          path: ugreen-pakete/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  veroeffentlichen:
+    name: Vorab-Release
+    needs: bauen
+    if: needs.bauen.outputs.weiter == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ugreen-pakete
+          path: pakete
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.bauen.outputs.tag }}
+          V: ${{ needs.bauen.outputs.version }}
+        run: |
+          gh release create "$TAG" pakete/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Ablago $V für UGREEN (UGOS Pro)" \
+            --notes "Pakete zum Testen und Einreichen, noch nicht im App Center. Sie lassen sich nur auf einem NAS installieren, das UGREEN für Entwickler freigeschaltet hat. Alle anderen nehmen [Docker → Projekt](https://help.ablago.app/installieren/aktuell/ugreen/). Welches Paket: amd64 für Intel und AMD, arm64 für ARM."

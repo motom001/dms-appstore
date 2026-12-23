@@ -4,12 +4,13 @@
 # (Pfade, Variablen, Containernamen nachgebildet), richtet das DMS über die API ein,
 # startet neu und prüft, dass die Daten bleiben.
 #
-#   werkzeuge/probe.sh umbrel|casaos|unraid [--ohne-einrichtung]
+#   werkzeuge/probe.sh umbrel|casaos|unraid|ugreen [--ohne-einrichtung]
 #
 # Unraid (motom001/dms-appstore#29): unraid/ablago.xml wird in eine Compose-Datei übersetzt, wie Unraid den Container
 # startet (Port, Variablen, Ordner, ExtraParams). PROBE_IMAGE ersetzt das Image (in der CI dms-komplett des Releases).
+# UGREEN (motom001/dms#181): wie UGOS die Variablen aus project.yaml einsetzt; braucht PROBE_VERSION.
 set -euo pipefail
-ART="${1:?umbrel, casaos oder unraid}"
+ART="${1:?umbrel, casaos, unraid oder ugreen}"
 OHNE_EINRICHTUNG="${2:-}"
 cd "$(dirname "$0")/.."
 arbeit=$(mktemp -d)
@@ -56,6 +57,12 @@ PY
     # Unraid legt appdata als nobody:users (99:100) an.
     sudo chown -R 99:100 "$arbeit/app" 2>/dev/null || chown -R 99:100 "$arbeit/app"
     PORT=18080 DIENST=ablago
+    ;;
+  ugreen)
+    sed "s/{{VERSION}}/${PROBE_VERSION:?z. B. 0.355.1}/g" ugreen/rootfs_common/docker-compose.yaml > "$compose"
+    export DATEN="$arbeit/app" TZ=Europe/Berlin
+    mkdir -p "$DATEN"
+    PORT=8478 DIENST=ablago
     ;;
   *) echo "unbekannt: $ART"; exit 2 ;;
 esac

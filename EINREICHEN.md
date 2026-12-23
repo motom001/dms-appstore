@@ -56,8 +56,12 @@ Vorlage `unraid/ablago.xml` (**Ablago**, Image `ghcr.io/motom001/dms-komplett:st
 
 ## UGREEN – [#181](https://github.com/motom001/dms/issues/181)
 
-Ordner `ugreen/` (Entwurf). Zuerst die offenen Fragen in [`ugreen/README.md`](ugreen/README.md) mit UGREEN klären (Entwicklerkonto auf developer.ugnas.com). Danach:
+Ordner `ugreen/`, die Pakete baut der Workflow **UGREEN-Pakete** (Vorab-Release `ugreen-v<Version>-<Build>`). Stand 23.12.2026 läuft alles über das [Developer Center](https://developer.ugnas.com/de/console/applications), nicht mehr per E-Mail ([Ablauf](https://developer.ugnas.com/de/flow)). Fragen an `developers_bd@ugreen.com`.
 
-1. `ugreen/bilder-holen.sh <Version>` (die Version, auf die `:stabil` zeigt), dann `cd ugreen && ugcli pack --build 1`.
-2. Auf dem eigenen NAS installieren, einrichten, neu starten, Daten prüfen, auf die nächste Version aktualisieren.
-3. Paket per E-Mail an UGREEN zur Prüfung schicken.
+1. Im Developer Center registrieren und die Identität bestätigen (*Verify Now*). Privatperson: Ausweis und Adressnachweis. Privatperson oder Firma lässt sich danach nicht mehr ändern. Dauer meist 3 bis 7 Werktage. Name und Kontaktdaten stehen später öffentlich auf der App-Seite.
+2. Unter *Device Signature Application* das eigene NAS anmelden: Name des Administrators, Seriennummer, MAC-Adresse der eingebauten Netzwerkkarte 1 (Systemsteuerung → Info).
+3. Die Datei als `ugdev.sig` direkt in den persönlichen Ordner dieses Administrators legen, dann App Center → Einstellungen → Einstellungen für die App-Entwicklung → *Autorisieren*.
+4. Das Paket (DXP: amd64) über *Manuelle Installation* einspielen und die Prüfliste in [`ugreen/README.md`](ugreen/README.md) durchgehen.
+5. Im Developer Center die App anlegen und beide Pakete mit den Texten aus [`einreichen/ugreen.md`](einreichen/ugreen.md) einreichen. Jede neue Version geht wieder durch die Prüfung.
+
+Häufige Gründe für eine Ablehnung laut UGREEN: Abstürze, fehlende oder unpassende Datenschutzerklärung, zu viele Rechte.

@@ -1,33 +1,24 @@
-# UGREEN App Center – ENTWURF (motom001/dms#181). Images als tar unter rootfs_{arch}/images/.
+# UGREEN App Center (motom001/dms#181). werkzeuge/ugreen-paket.sh setzt die Version ein und legt das Image als tar bei.
+# UGREEN erlaubt kein Tag "latest" und verlangt, dass das Tag zur tar-Datei passt; darum steht hier kein Digest.
 services:
-  db:
-    image: postgres:17
+  # Ablago und PostgreSQL in einem Container: Es gibt kein Datenbank-Passwort und keinen Datenbank-Port.
+  ablago:
+    image: ghcr.io/motom001/dms-komplett:{{VERSION}}
     restart: unless-stopped
+    # Beim Stoppen fährt erst Ablago, dann PostgreSQL herunter; die üblichen 10 Sekunden reichen dafür nicht immer.
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
     environment:
-      POSTGRES_DB: dms
-      POSTGRES_USER: dms
-      POSTGRES_PASSWORD: ${DB_PASSWORT}
-    volumes:
-      # Offen: Welcher Pfad ist bei UGREEN-Apps der dauerhafte Datenordner? (siehe README)
-      - ./data/postgres:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dms -d dms"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-  app:
-    image: ghcr.io/motom001/dms:0.40.0
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      ABLAGO_DB_PASSWORT: ${DB_PASSWORT}
-      ABLAGO_EINRICHTUNGSCODE: "aus"
       TZ: ${TZ}
-    volumes:
-      - ./data/files:/data/files
-      - ./data/geheim:/data/geheim
-      - ./data/sicherung:/data/sicherung
+      # Nur für Fehlermeldungen: steht in der Werkbank unter „Version und Updates“ (motom001/dms#2374).
+      ABLAGO_INSTALLIERT_UEBER: "UGREEN App Center"
     ports:
-      - "3000:3000"
+      - "8478:3000"
+    # Der Ordner kommt vom Benutzer (project.yaml, DATEN), nicht aus dem Installationsordner der App:
+    # Den räumt UGOS beim Deinstallieren weg, und dort sieht niemand seine Sicherungen.
+    volumes:
+      - ${DATEN}/files:/data/files
+      - ${DATEN}/geheim:/data/geheim
+      - ${DATEN}/sicherung:/data/sicherung
+      - ${DATEN}/postgres:/data/postgres
