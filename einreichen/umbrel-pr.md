@@ -49,7 +49,7 @@ Known lint warnings or caveats: `npm run lint:apps -- dms --check-images` passes
 ## Notes
 
 - `PROXY_AUTH_ADD: "false"`: every family member signs in with their own Ablago account (roles and permissions), and links in reminder e-mails and the API (`/api/v1`) must open without an Umbrel login, which only the device owner has. Ablago enforces its own login on every route.
-- Until the first administrator is created, anyone on the home network could complete the setup; the description says to open the app right after installing.
+- Until the first administrator is created, anyone on the home network could complete the setup; the description says to open the app right after installing. From outside the home network (e.g. Tailscale) setup works without a code only in the first 5 minutes after the app starts; later, restarting the app opens that window again.
 - No host access: no Docker socket, no devices, no privileged mode, no extra ports.
 
 Logo and screenshots (demo data):

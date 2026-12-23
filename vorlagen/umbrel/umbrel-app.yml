@@ -24,6 +24,10 @@ description: >-
   the Umbrel login is not required in front of the app.
 
 
+  Setting up from outside your home network, for example over Tailscale, works in the first
+  5 minutes after the app starts. If you are later, restart the app and open it again.
+
+
   Features:
 
   - Folders with your own fields, registers and views
