@@ -1,29 +1,32 @@
-# Ablago für das UGREEN App Center (Entwurf)
+# Ablago für das UGREEN App Center
 
-Zu [motom001/dms#181](https://github.com/motom001/dms/issues/181). Aufbau nach dem [UGREEN-Entwicklerportal](https://developer.ugnas.com/en/doc/backend/quick-start/develop-docker-app.html):
+Zu [motom001/dms#181](https://github.com/motom001/dms/issues/181). Aufbau nach dem [UGREEN-Entwicklerportal](https://developer.ugnas.com/de/doc/backend/quick-start/develop-docker-app).
 
 ```
-project.yaml                    App-Angaben, Parameter (Datenbank-Passwort)
-rootfs_common/docker-compose.yaml
-rootfs_common/icon.png          256 × 256
-rootfs_{amd64,arm64}/images/    Images als tar – von bilder-holen.sh erzeugt, nicht eingecheckt
+project.yaml                        App-Angaben und die eine Frage bei der Installation (Ordner)
+rootfs_common/docker-compose.yaml   ein Container, dms-komplett
+rootfs_common/icon.png              256 × 256
 ```
 
-## Offene Fragen (vor dem ersten Paket klären)
+`{{VERSION}}` ersetzt [`werkzeuge/ugreen-paket.sh`](../werkzeuge/ugreen-paket.sh). Es legt auch die Images je Architektur als tar bei und packt mit `ugcli` von UGREEN. Der Workflow **UGREEN-Pakete** baut die `.upk` für amd64 und arm64, installiert die Compose-Datei probehalber und hängt die Pakete an ein Vorab-Release `ugreen-v<Version>-<Build>`.
 
-Die Dokumentation beantwortet das nicht; am besten fragt der Maintainer nach der Registrierung bei UGREEN nach.
+## Entscheidungen
 
-1. **Mehrere Container:** Das Beispiel hat nur einen Dienst. Geht `app` + `db` in einer App? Falls nicht, bräuchte Ablago eine Variante mit eingebauter Datenbank.
-2. **Dauerhafte Daten:** Welcher Pfad bleibt bei Updates erhalten? Die Vorlage nimmt vorläufig `./data/…` relativ zum Installationsordner.
-3. **Testen vor der Freigabe:** Lässt sich ein `.upk` auf dem eigenen NAS installieren, bevor UGREEN es prüft?
-4. **Kosten, Dauer der Prüfung, Entwicklerkonto** (Privatperson).
-5. **Paketgröße:** Die Images liegen im Paket, je Architektur etwa 300 MB für Ablago und PostgreSQL. Ist das zulässig?
+- **Ein Container statt zwei.** So braucht niemand ein Datenbank-Passwort einzutragen.
+- **Der Ordner kommt vom Benutzer** (`DATEN`). Der Installationsordner einer App gehört UGOS und wird beim Deinstallieren entfernt.
+- **Kein `ABLAGO_EINRICHTUNGSCODE: "aus"`,** wie bei Umbrel (motom001/dms#2032): Im Heimnetz fragt Ablago ohnehin nicht nach dem Code.
+- **Port 8478** wie bei Umbrel und ZimaOS. Wählbare Ports gibt es bei UGREEN für Docker-Apps nicht.
+- **App-ID `com.personal.motom001.ablago`:** die Form, die UGREEN Privatpersonen vorschreibt. Nach der Aufnahme lässt sie sich nicht mehr ändern. Wer sich als Firma anmeldet, nimmt stattdessen die umgedrehte Domain und ändert das **vor** der ersten Einreichung.
 
-## Paket bauen (nach der Klärung)
+## Prüfliste auf dem NAS
 
-```sh
-ugreen/bilder-holen.sh 0.40.0     # Images je Architektur als tar
-cd ugreen && ugcli pack --build 1 # ergibt build_dir/{amd64,arm64}_nasync_io.github.motom001.dms_0.40.0.0001.upk
-```
+Das NAS muss für Entwickler freigeschaltet sein ([EINREICHEN.md](../EINREICHEN.md)). Die Punkte 1 bis 3 beantwortet die Dokumentation von UGREEN nicht:
 
-Danach auf dem eigenen NAS testen (installieren, einrichten, neu starten, Daten bleiben, Update) und per E-Mail an UGREEN zur Prüfung schicken. Klappt das, kann der Workflow *Store aktualisieren* das Paket bei jedem Release mitbauen.
+1. **Installieren:** Fragt UGOS nach dem Ordner, und liegen danach `files`, `geheim`, `sicherung` und `postgres` darin?
+2. **Update:** Paket mit höherer Build-Nummer darüber installieren. Sind alle Daten noch da?
+3. **Deinstallieren:** Bleibt der gewählte Ordner stehen?
+4. **Einrichten** aus dem Heimnetz: Der Assistent fragt nicht nach einem Code.
+5. **Neustart** der App und des NAS: Ablago läuft wieder, die Anmeldung klappt.
+6. **Öffnen** aus dem App Center: Ablago erscheint in einem neuen Tab.
+
+Zum Testen einen neuen, leeren Ordner nehmen, nie den einer laufenden Ablage.

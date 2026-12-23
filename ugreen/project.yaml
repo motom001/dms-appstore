@@ -1,40 +1,44 @@
-# UGREEN App Center (UGOS Pro) – ENTWURF für motom001/dms#181.
-# Aufbau nach https://developer.ugnas.com/en/doc/tools/project-yaml.html (spec_version 2.1).
-# Offene Fragen stehen in ugreen/README.md; gepackt wird mit `ugcli pack --build <n>`.
+# UGREEN App Center (UGOS Pro), motom001/dms#181.
+# Aufbau: https://developer.ugnas.com/de/doc/tools/project-yaml (spec_version 2.1).
+# Gepackt wird mit werkzeuge/ugreen-paket.sh, das {{VERSION}} ersetzt.
 spec_version: "2.1"
-app_id: io.github.motom001.dms
-version: "0.40.0"
+# Nach der Aufnahme nicht mehr änderbar. UGREEN schreibt für Privatpersonen com.personal.<Kennung>.<App> vor.
+app_id: com.personal.motom001.ablago
+version: "{{VERSION}}"
 support_arch: [amd64, arm64]
 product_series: [nasync]
-tag_types: [utility, backup]
-port: 3000
+tag_types: [utility]
+port: 8478
 open_type: tab
 is_docker_app: true
+depend_fw_version: "1.13.0.0000"
 depend_docker_version: "1.7.0.0000"
+privacy_policy_link: ["https://ablago.app/en/privacy.html", "https://ablago.app/datenschutz.html"]
 license_agreement_link: ["https://github.com/motom001/dms/blob/main/LICENSE"]
 source_code_link: ["https://github.com/motom001/dms"]
 technical_support_link: ["https://github.com/motom001/dms/issues"]
 parameters:
-  - key: DB_PASSWORT
-    type: password
+  - key: DATEN
+    type: path
     required: true
+    changeable: false
     i18n:
-      de-DE:
-        name: Datenbank-Passwort
-        description: Ein langes Passwort aus Buchstaben und Zahlen. Es schützt die Datenbank von Ablago.
       en-US:
-        name: Database password
-        description: A long password of letters and digits. It protects the Ablago database.
+        name: Folder for Ablago
+        description: An empty folder of its own, for example "ablago" in your "docker" folder. Documents, database, keys and backups go there. Do not change or delete anything in it by hand.
+      de-DE:
+        name: Ordner für Ablago
+        description: Ein eigener, leerer Ordner, zum Beispiel „ablago“ in deinem Ordner „docker“. Dort liegen Dokumente, Datenbank, Schlüssel und Sicherungen. Ändere oder lösche darin nichts von Hand.
 i18n:
-  de-DE:
-    name: Ablago
-    description: Ablago – Dokumentenablage für zu Hause und kleine Betriebe. Verträge, Versicherungen, Steuer und alle Unterlagen in Mappen, mit Volltextsuche, Aufgaben, Erinnerungen und verschlüsselten Sicherungen.
-    author: motom001
-    official: https://ablago.app
-    help: https://help.ablago.app/installieren/aktuell/ugreen/
   en-US:
     name: Ablago
     description: Ablago – document filing for home and small businesses. Contracts, insurance, tax and all paperwork in folders, with full-text search, tasks, reminders and encrypted backups. User interface in German and English.
+    author: motom001
+    official: https://ablago.app/en/
+    help: https://help.ablago.app/installieren/aktuell/ugreen/
+  de-DE:
+    name: Ablago
+    description: Ablago – Dokumentenablage für zu Hause und kleine Betriebe. Verträge, Versicherungen, Steuer und alle Unterlagen in Mappen, mit Volltextsuche, Aufgaben, Erinnerungen und verschlüsselten Sicherungen.
     author: motom001
     official: https://ablago.app
     help: https://help.ablago.app/installieren/aktuell/ugreen/
