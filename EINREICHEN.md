@@ -58,7 +58,7 @@ Vorlage `unraid/ablago.xml` (**Ablago**, Image `ghcr.io/motom001/dms-komplett:st
 
 Ordner `ugreen/`, die Pakete baut der Workflow **UGREEN-Pakete** (Vorab-Release `ugreen-v<Version>-<Build>`). Stand 23.12.2026 läuft alles über das [Developer Center](https://developer.ugnas.com/de/console/applications), nicht mehr per E-Mail ([Ablauf](https://developer.ugnas.com/de/flow)). Fragen an `developers_bd@ugreen.com`.
 
-1. Im Developer Center registrieren und die Identität bestätigen (*Verify Now*). Privatperson: Ausweis und Adressnachweis. Privatperson oder Firma lässt sich danach nicht mehr ändern. Dauer meist 3 bis 7 Werktage. Name und Kontaktdaten stehen später öffentlich auf der App-Seite.
+1. Im Developer Center registrieren und die Identität bestätigen (*Verify Now*). Privatperson: Ausweis und Adressnachweis. Privatperson oder Firma lässt sich danach nicht mehr ändern. Dazu kommt eine unterschriebene Verpflichtungserklärung (*Developer Commitment Letter*, Vorlage im Formular; sie öffnet sich als Pop-up). Dauer meist 3 bis 7 Werktage. Name und Kontaktdaten stehen später öffentlich auf der App-Seite.
 2. Unter *Device Signature Application* das eigene NAS anmelden: Name des Administrators, Seriennummer, MAC-Adresse der eingebauten Netzwerkkarte 1 (Systemsteuerung → Info).
 3. Die Datei als `ugdev.sig` direkt in den persönlichen Ordner dieses Administrators legen, dann App Center → Einstellungen → Einstellungen für die App-Entwicklung → *Autorisieren*.
 4. Das Paket (DXP: amd64) über *Manuelle Installation* einspielen und die Prüfliste in [`ugreen/README.md`](ugreen/README.md) durchgehen.
