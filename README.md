@@ -10,7 +10,7 @@ App-Store-Einträge für [Ablago](https://ablago.app) – Dokumentenablage für 
 | **ZimaOS** | App Store → *Quellen verwalten* → `https://cdn.jsdelivr.net/gh/motom001/dms-appstore@gh-pages` |
 | **CasaOS** | App Store → *Weitere Apps* → `https://github.com/motom001/dms-appstore/archive/refs/heads/main.zip` |
 
-Danach steht **Ablago** im App Store – der Ablago-Store ist eine zusätzliche Quelle neben dem eingebauten Store des Systems. Nach der Installation öffnest du die App. Ein Assistent fragt nach dem Namen deines Haushalts und legt den ersten Administrator an. Die Datenbank ist schon angebunden.
+Danach steht **Ablago** im App Store – der Ablago-Store ist eine zusätzliche Quelle neben dem eingebauten Store des Systems. Nach der Installation öffnest du die App. Ein Assistent führt dich durch die ersten Schritte und legt den ersten Administrator an. Die Datenbank ist schon angebunden.
 
 > **Gleich nach der Installation einrichten.** Bis der Administrator angelegt ist, könnte das jeder in deinem Heimnetz tun.
 

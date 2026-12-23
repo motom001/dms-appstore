@@ -16,7 +16,7 @@ New app
 
 App ID: `dms`
 Upstream project: https://github.com/motom001/dms
-Version: 0.352.0
+Version: <version>
 
 - [x] I am a developer or maintainer of this app
 
