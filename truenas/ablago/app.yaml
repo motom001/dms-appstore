@@ -1,4 +1,4 @@
-app_version: 0.355.1
+app_version: 0.356.0
 capabilities:
 - description: Ablago is able to change file ownership arbitrarily
   name: CHOWN
