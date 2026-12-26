@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-25T12:28:30Z",
+  "updated_at": "2026-12-26T11:50:44Z",
   "app_count": 1,
   "base_url": "https://cdn.jsdelivr.net/gh/motom001/dms-appstore@gh-pages",
   "apps": [
@@ -22,7 +22,7 @@
       "thumbnail": "",
       "compose_url": "/apps/io.github.motom001.dms/docker-compose.yml",
       "meta_url": "/apps/io.github.motom001.dms/meta.json",
-      "content_hash": "fa213ddc",
+      "content_hash": "139a25cc",
       "version": "0.356.0"
     }
   ]
