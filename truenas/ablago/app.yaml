@@ -26,13 +26,14 @@ keywords:
 - ablago
 - paperless
 - household
-lib_version: 2.3.25
-lib_version_hash: ac540fb0fb641fbabe7e02eb1910fc5881fc91d79ae47e2ab4ec32429483f40d
+lib_version: 2.4.3
+lib_version_hash: e7dd37de65ebb61dfe74749c204ef32e3c2ca8b7930689932ae31487ae10d2b2
 maintainers:
 - email: dev@truenas.com
   name: truenas
   url: https://www.truenas.com/
 name: ablago
+risks: []
 run_as_context:
 - description: Container [ablago] runs as root user and group.
   gid: 0
@@ -51,5 +52,4 @@ sources:
 - https://help.ablago.app/installieren/aktuell/truenas/
 title: Ablago
 train: community
-version: 1.0.1
-risks: []
+version: 1.1.2
