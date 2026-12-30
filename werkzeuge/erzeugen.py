@@ -85,6 +85,8 @@ def main():
             text = datei.read_text()
             # Jinja der Vorlage ({% … %}, {{ tpl… }}) unangetastet lassen, nur unsere Platzhalter ersetzen.
             aus.write_text(re.sub(r'\{\{(VERSION|DATUM|DMS_TAG)\}\}', lambda x: werte[x.group(1)], text))
+            # Der Katalog führt die Dateien in migrations/ aus – das Ausführrecht muss mit.
+            shutil.copymode(datei, aus)
 
     # Umbrel offiziell (#186): App-ID „dms“ ohne Store-Präfix; Symbol und Galerie stellt das
     # Umbrel-Team, submission ist der PR an getumbrel/umbrel-apps.
