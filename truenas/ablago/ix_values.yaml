@@ -1,6 +1,6 @@
 images:
   image:
-    repository: ghcr.io/motom001/dms
+    repository: ghcr.io/motom001/ablago
     tag: "0.356.0@sha256:c953977a6e0b95ab48428615c93d15c1e0c3c2b643b57e0ea237214a8a370c29"
   container_utils_image:
     repository: ghcr.io/truenas/containers/container-utils
