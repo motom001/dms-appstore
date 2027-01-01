@@ -109,6 +109,7 @@ def test_mapping(variant: HealthcheckVariant, config: Mapping[str, Any] | None =
         "postgres": postgres_test,
         "mariadb": mariadb_test,
         "mongodb": mongodb_test,
+        "clickhouse": clickhouse_test,
         "pidof": pidof_test,
         "pgrep": pgrep_test,
         "node": node_test,
@@ -296,8 +297,16 @@ def mariadb_test(config: Mapping[str, Any]) -> HealthcheckTest:
 def mongodb_test(config: Mapping[str, Any]) -> HealthcheckTest:
     config = config or {}
     port = get_key(config, "port", 27017, False)
-    host = get_key(config, "host", "127.0.0.1", False)
+    # On the first start, a temporary server listens only on 127.0.0.1 while the image creates the user.
+    # The real server listens on all addresses, so only that one answers on 127.0.0.2
+    host = get_key(config, "host", "127.0.0.2", False)
     db = get_key(config, "db", None, True)
+    replica_set = get_key(config, "replica_set", "", False)
+
+    check = 'db.adminCommand("ping")'
+    if replica_set:
+        # The name is not there while the image creates the user, that server is writable but not a replica set
+        check = f'const h = db.hello(); quit(h.setName === "{replica_set}" && h.isWritablePrimary ? 0 : 1)'
 
     return [
         "CMD",
@@ -308,8 +317,33 @@ def mongodb_test(config: Mapping[str, Any]) -> HealthcheckTest:
         str(port),
         db,
         "--eval",
-        'db.adminCommand("ping")',
+        check,
         "--quiet",
+    ], {}
+
+
+def clickhouse_test(config: Mapping[str, Any]) -> HealthcheckTest:
+    config = config or {}
+    port = get_key(config, "port", 9000, False)
+    # On every start, a temporary server listens only on 127.0.0.1 while the image creates the database.
+    # The real server listens on all addresses, so only that one answers on 127.0.0.2
+    host = get_key(config, "host", "127.0.0.2", False)
+    db = get_key(config, "db", None, True)
+
+    # The client reads the user and the password from the CLICKHOUSE_USER and CLICKHOUSE_PASSWORD env vars,
+    # which the server's container already has. Newer images have no shell, wget or curl
+    return [
+        "CMD",
+        "clickhouse",
+        "client",
+        "--host",
+        host,
+        "--port",
+        str(port),
+        "--database",
+        db,
+        "--query",
+        "SELECT 1",
     ], {}
 
 
